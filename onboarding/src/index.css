@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { font-family: 'Inter', system-ui, sans-serif; }
+  body { background-color: #FFFBF5; color: #2D1B0E; }
+}
+
+/* ── Step slide animations ─────────────────────────── */
+.step-enter-forward { animation: slideFromRight 0.38s cubic-bezier(0.4,0,0.2,1) both; }
+.step-enter-back    { animation: slideFromLeft  0.38s cubic-bezier(0.4,0,0.2,1) both; }
+
+@keyframes slideFromRight {
+  from { transform: translateX(52px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+@keyframes slideFromLeft {
+  from { transform: translateX(-52px); opacity: 0; }
+  to   { transform: translateX(0);     opacity: 1; }
+}
+
+/* ── Selection pop ─────────────────────────────────── */
+.pop-select { animation: popSelect 0.24s cubic-bezier(0.34,1.56,0.64,1) both; }
+
+@keyframes popSelect {
+  0%   { transform: scale(1); }
+  45%  { transform: scale(1.09); }
+  100% { transform: scale(1); }
+}
+
+/* ── Card option ───────────────────────────────────── */
+.card-option {
+  @apply relative flex flex-col items-center justify-center gap-2 rounded-2xl border-2 p-4
+         cursor-pointer select-none transition-all duration-200
+         bg-white border-warm-border text-warm-mid;
+}
+.card-option:hover:not(.card-selected) {
+  @apply border-terracotta-light shadow-card-hover -translate-y-0.5;
+}
+.card-selected {
+  @apply bg-terracotta border-terracotta text-white shadow-card-selected -translate-y-0.5;
+}
+.card-selected .card-check {
+  @apply flex;
+}
+.card-check {
+  @apply hidden absolute top-2 right-2 w-5 h-5 rounded-full bg-white items-center justify-center;
+}
+.card-check::after {
+  content: '✓';
+  @apply text-terracotta text-xs font-bold;
+}
+
+/* ── Chip option ───────────────────────────────────── */
+.chip {
+  @apply inline-flex items-center gap-1.5 px-4 py-2 rounded-full border-2 cursor-pointer
+         select-none transition-all duration-200 font-medium text-sm
+         bg-white border-warm-border text-warm-mid;
+}
+.chip:hover:not(.chip-selected) { @apply border-coral-light bg-coral-light; }
+.chip-selected { @apply bg-terracotta border-terracotta text-white; }
+
+/* ── Interest tag ──────────────────────────────────── */
+.interest-tag {
+  @apply inline-flex items-center gap-1 px-3 py-1.5 rounded-full border text-sm
+         cursor-pointer select-none font-medium transition-all duration-200;
+}
+.interest-tag:hover { @apply -translate-y-0.5 shadow-sm; }
+.interest-tag.tag-selected { @apply text-white border-transparent shadow-sm; }
+
+/* ── Activity card ─────────────────────────────────── */
+.activity-card {
+  @apply relative flex flex-col items-center justify-center gap-2 rounded-2xl border-2 p-4
+         cursor-pointer select-none transition-all duration-200
+         bg-white border-warm-border aspect-square;
+}
+.activity-card:hover:not(.activity-selected) {
+  @apply border-amber-light bg-amber-light -translate-y-0.5 shadow-card;
+}
+.activity-selected {
+  @apply bg-amber border-amber text-white -translate-y-0.5 shadow-card-selected;
+}
+
+/* ── Progress bar ──────────────────────────────────── */
+.progress-bar-fill { transition: width 0.55s cubic-bezier(0.4,0,0.2,1); }
+
+/* ── Input styles ──────────────────────────────────── */
+.warm-input {
+  @apply w-full rounded-xl border-2 border-warm-border bg-white px-4 py-3 text-warm-dark
+         placeholder:text-warm-muted outline-none transition-colors duration-200
+         focus:border-terracotta focus:ring-2 focus:ring-terracotta-light;
+}
+.warm-input.input-error { @apply border-coral; }
+
+/* ── Summary sections ──────────────────────────────── */
+.summary-pill {
+  @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm font-medium
+         bg-terracotta-light text-terracotta-dark;
+}
+
+/* ── Scrollbar ─────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #E8DDD4; border-radius: 3px; }
