@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Friendr — Find Your People</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Auth screen -->
+    <div id="auth-screen" class="screen">
+      <div class="auth-card">
+        <div class="logo">
+          <span class="logo-icon">🤝</span>
+          <h1>Friendr</h1>
+          <p class="tagline">Find your people through shared passions</p>
+        </div>
+        <div class="tab-bar">
+          <button class="tab active" data-tab="login">Sign In</button>
+          <button class="tab" data-tab="register">Create Account</button>
+        </div>
+        <form id="login-form" class="auth-form">
+          <input type="email" id="login-email" placeholder="Email" required />
+          <input type="password" id="login-password" placeholder="Password" required />
+          <button type="submit" class="btn-primary">Sign In</button>
+          <p class="demo-hint">Demo: alex@example.com / password123</p>
+        </form>
+        <form id="register-form" class="auth-form hidden">
+          <input type="text" id="reg-name" placeholder="Display Name" required />
+          <input type="text" id="reg-username" placeholder="Username" required />
+          <input type="email" id="reg-email" placeholder="Email" required />
+          <input type="password" id="reg-password" placeholder="Password (min 6 chars)" required />
+          <input type="number" id="reg-age" placeholder="Age" min="18" max="100" />
+          <select id="reg-gender">
+            <option value="">Prefer not to say</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="non-binary">Non-binary</option>
+            <option value="other">Other</option>
+          </select>
+          <input type="text" id="reg-city" placeholder="City" />
+          <button type="submit" class="btn-primary">Create Account</button>
+        </form>
+        <div id="auth-error" class="error-msg hidden"></div>
+      </div>
+    </div>
+
+    <!-- Main app -->
+    <div id="main-screen" class="screen hidden">
+      <nav class="navbar">
+        <div class="nav-brand">🤝 <span>Friendr</span></div>
+        <div class="nav-links">
+          <button class="nav-btn active" data-page="discover">Discover</button>
+          <button class="nav-btn" data-page="groups">Groups</button>
+          <button class="nav-btn" data-page="friends">Friends</button>
+          <button class="nav-btn" data-page="profile">Profile</button>
+        </div>
+        <button id="logout-btn" class="btn-ghost">Sign Out</button>
+      </nav>
+
+      <!-- Discover page -->
+      <div id="page-discover" class="page">
+        <div class="page-header">
+          <h2>Discover People</h2>
+          <p class="subtitle">Matched by shared interests &amp; activities</p>
+        </div>
+        <div id="matches-grid" class="cards-grid"></div>
+      </div>
+
+      <!-- Groups page -->
+      <div id="page-groups" class="page hidden">
+        <div class="page-header">
+          <h2>Group Activities</h2>
+          <button id="new-group-btn" class="btn-primary">+ Create Activity</button>
+        </div>
+        <div id="groups-list" class="cards-grid"></div>
+
+        <!-- New group modal -->
+        <div id="group-modal" class="modal-overlay hidden">
+          <div class="modal">
+            <h3>Create a Group Activity</h3>
+            <form id="group-form">
+              <input type="text" id="g-title" placeholder="Activity Title" required />
+              <textarea id="g-desc" placeholder="Description (optional)" rows="3"></textarea>
+              <select id="g-activity"></select>
+              <input type="text" id="g-location" placeholder="Location" />
+              <input type="datetime-local" id="g-date" />
+              <input type="number" id="g-max" placeholder="Max participants" value="8" min="2" max="50" />
+              <div class="modal-actions">
+                <button type="button" id="cancel-group" class="btn-ghost">Cancel</button>
+                <button type="submit" class="btn-primary">Create</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Friends page -->
+      <div id="page-friends" class="page hidden">
+        <div class="page-header">
+          <h2>Friends</h2>
+        </div>
+        <div class="friends-container">
+          <div class="friends-section">
+            <h3 id="requests-heading">Friend Requests <span id="req-count" class="badge hidden">0</span></h3>
+            <div id="requests-list"></div>
+          </div>
+          <div class="friends-section">
+            <h3>My Friends</h3>
+            <div id="friends-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile page -->
+      <div id="page-profile" class="page hidden">
+        <div class="profile-container">
+          <div class="profile-header-card">
+            <div class="avatar-circle" id="profile-avatar"></div>
+            <div class="profile-info">
+              <h2 id="profile-name"></h2>
+              <p id="profile-username" class="muted"></p>
+              <p id="profile-location" class="muted"></p>
+              <span id="profile-verified" class="badge-verified hidden">Verified</span>
+            </div>
+          </div>
+          <div class="profile-section">
+            <h3>About Me</h3>
+            <textarea id="profile-bio" rows="3" placeholder="Tell people about yourself..."></textarea>
+          </div>
+          <div class="profile-section">
+            <h3>My Interests</h3>
+            <div id="interests-grid" class="tags-grid"></div>
+          </div>
+          <div class="profile-section">
+            <h3>Activities I Enjoy</h3>
+            <div id="activities-grid" class="tags-grid"></div>
+          </div>
+          <button id="save-profile" class="btn-primary">Save Changes</button>
+          <div id="profile-msg" class="success-msg hidden">Profile saved!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- User detail modal -->
+    <div id="user-modal" class="modal-overlay hidden">
+      <div class="modal user-modal">
+        <button class="modal-close" id="close-user-modal">✕</button>
+        <div id="user-modal-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
